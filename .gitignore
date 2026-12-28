@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env*
+!.env.example
+data/
+secrets/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.jsonl
+client_secret*.json
+credentials*.json
+token*.json

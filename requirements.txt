@@ -1,0 +1,7 @@
+# Kept deliberately small: this runs on a Raspberry Pi.
+fastapi==0.169.1
+uvicorn==0.58.0
+sqlalchemy==2.1.10
+apscheduler==3.11.4
+pydantic-settings==2.16.4
+httpx==0.29.0

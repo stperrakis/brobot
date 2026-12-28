@@ -1,0 +1,15 @@
+# Only needed when BIND_HOST is not 127.0.0.1, see docs/remote-access.md.
+# Blocks port 8000 for everyone except programs on this machine, such as a tunnel connector.
+# Uses its own table, so SSH and Docker rules are not touched.
+[Unit]
+Description=Block direct network access to BroBot
+Before=brobot.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft "add table inet brobot; add chain inet brobot input { type filter hook input priority -5; policy accept; }; add rule inet brobot input iifname != lo tcp dport 8000 drop"
+ExecStop=/usr/sbin/nft delete table inet brobot
+
+[Install]
+WantedBy=multi-user.target

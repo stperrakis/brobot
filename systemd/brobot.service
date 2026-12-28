@@ -1,0 +1,38 @@
+# Template: install.sh fills in @USER@ and @APP@.
+[Unit]
+Description=BroBot, a private email assistant
+Wants=network-online.target
+After=network-online.target ollama.service
+
+[Service]
+User=@USER@
+WorkingDirectory=@APP@
+ExecStart=@APP@/.venv/bin/python -m app.main
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=10
+# An interrupted email is simply continued after the restart.
+TimeoutStopSec=15
+
+# Keep the machine responsive
+Nice=10
+MemoryMax=400M
+
+# Hardening: only data/ and secrets/ are writable
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@APP@/data @APP@/secrets
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
